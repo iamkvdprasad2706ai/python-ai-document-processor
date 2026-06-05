@@ -1,0 +1,48 @@
+# =============================================================================
+# terraform.tfvars.example — Copy to terraform.tfvars and fill in values
+# NEVER commit terraform.tfvars to source control (contains secrets)
+# =============================================================================
+
+# ── General ───────────────────────────────────────────────────────────────────
+prefix      = "docproc"
+environment = "prod"
+location    = "East US"
+
+tags = {
+  Project     = "AI Document Processor"
+  Team        = "Platform Engineering"
+  CostCenter  = "CC-1234"
+  ManagedBy   = "Terraform"
+  Environment = "production"
+}
+
+# ── Container App ─────────────────────────────────────────────────────────────
+# Set after building and pushing Docker image to ACR:
+# container_image = "docprocprodacr.azurecr.io/python-ai-document-processor:1.0.0"
+container_image      = "REPLACE_WITH_YOUR_IMAGE_URI"
+container_cpu        = 0.5
+container_memory     = "1Gi"
+min_replicas         = 1
+max_replicas         = 10
+http_scale_threshold = 10
+
+# ── API Security ──────────────────────────────────────────────────────────────
+# Generate a strong random API key:
+# python -c "import secrets; print(secrets.token_urlsafe(32))"
+api_key = "REPLACE_WITH_STRONG_RANDOM_API_KEY"
+
+# ── Azure OpenAI ──────────────────────────────────────────────────────────────
+openai_sku             = "S0"
+openai_model_name      = "gpt-4o"
+openai_model_version   = "2024-05-13"
+openai_deployment_name = "gpt-4o"
+openai_capacity        = 30   # 30K tokens per minute
+
+# ── Container Registry ────────────────────────────────────────────────────────
+acr_sku = "Standard"
+
+# ── Key Vault ─────────────────────────────────────────────────────────────────
+key_vault_sku = "standard"
+
+# ── Monitoring ────────────────────────────────────────────────────────────────
+log_retention_days = 30

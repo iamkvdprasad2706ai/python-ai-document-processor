@@ -1,0 +1,49 @@
+# Git
+.git
+.gitignore
+
+# Python cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+*.egg-info
+
+# Virtual environments
+.venv
+venv
+env
+
+# Testing
+tests/
+htmlcov/
+.coverage
+.pytest_cache
+.mypy_cache
+
+# Development config
+.env
+*.env
+requirements-dev.txt
+
+# Documentation
+README.md
+docs/
+
+# Terraform (not needed in container)
+terraform/
+
+# CI/CD
+.github/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/

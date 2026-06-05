@@ -1,0 +1,35 @@
+# =============================================================================
+# docker-compose.test.yml — Test Environment
+# =============================================================================
+# Runs the test suite in an isolated container.
+# Usage:
+#   docker-compose -f docker-compose.test.yml up --build --abort-on-container-exit
+# =============================================================================
+
+version: "3.9"
+
+services:
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder  # Use builder stage (has dev deps)
+    image: python-ai-document-processor:test
+    container_name: doc_processor_test
+    environment:
+      APP_ENV: development
+      API_KEY: test-api-key-12345
+      AZURE_OPENAI_ENDPOINT: https://test-openai.openai.azure.com/
+      AZURE_OPENAI_API_KEY: test-key
+      AZURE_OPENAI_DEPLOYMENT_NAME: gpt-4o
+      PYTHONPATH: /build
+    working_dir: /build
+    volumes:
+      - .:/build:ro
+    command:
+      - sh
+      - -c
+      - |
+        pip install --no-index --find-links=/wheels /wheels/* &&
+        pip install pytest pytest-asyncio pytest-cov pytest-mock httpx &&
+        pytest tests/ -v --tb=short --cov=app --cov-report=term-missing --cov-fail-under=80

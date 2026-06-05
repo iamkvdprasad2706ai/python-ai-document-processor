@@ -1,0 +1,55 @@
+# =============================================================================
+# docker-compose.yml — Local Development Environment
+# =============================================================================
+# Usage:
+#   cp .env.example .env   (and fill in your Azure credentials)
+#   docker-compose up --build
+#   Open: http://localhost:8000/docs
+# =============================================================================
+
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: python-ai-document-processor:local
+    container_name: doc_processor_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Override specific values for local dev
+      APP_ENV: development
+      DEBUG: "true"
+      LOG_LEVEL: DEBUG
+      WORKERS: "2"
+    volumes:
+      # Hot reload: mount source code for development
+      - ./app:/app/app:ro
+    command:
+      - uvicorn
+      - app.main:app
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8000"
+      - --reload
+      - --reload-dir
+      - /app/app
+      - --log-level
+      - debug
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+networks:
+  default:
+    name: doc_processor_network
